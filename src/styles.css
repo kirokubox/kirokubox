@@ -1,0 +1,393 @@
+:root {
+  color: #3d4650;
+  background:
+    linear-gradient(180deg, #d9edf4 0%, #f6efe8 56%, #f8f5ef 100%);
+  font-family:
+    Inter, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo,
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 1060px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 26px 18px 34px;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 8px 2px 18px;
+}
+
+.hero-copy {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+
+.brand-icon {
+  grid-row: 1 / 4;
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  box-shadow: 0 9px 24px rgba(83, 112, 123, 0.22);
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #7c6f88;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: #374352;
+  font-size: 2.25rem;
+  line-height: 1.03;
+  letter-spacing: 0;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 8px 0 0;
+  color: #5f6871;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.summary {
+  display: grid;
+  min-width: 84px;
+  padding: 10px 12px;
+  border: 1px solid rgba(124, 111, 136, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.62);
+  text-align: center;
+}
+
+.summary span {
+  color: #5296aa;
+  font-size: 1.8rem;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.summary small {
+  margin-top: 5px;
+  color: #6b6870;
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.app-card {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  width: 100%;
+  min-height: 150px;
+  padding: 14px;
+  border: 1px solid rgba(104, 117, 128, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 252, 246, 0.9);
+  color: inherit;
+  text-align: left;
+  box-shadow: 0 10px 24px rgba(87, 91, 99, 0.08);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.app-card.is-ready {
+  cursor: pointer;
+}
+
+.app-card.is-ready:hover,
+.app-card.is-ready:focus-visible {
+  border-color: rgba(82, 150, 170, 0.5);
+  box-shadow: 0 16px 34px rgba(82, 150, 170, 0.18);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.app-card.is-pending {
+  background: rgba(239, 235, 229, 0.72);
+  color: #77736f;
+  cursor: not-allowed;
+}
+
+.icon-badge {
+  display: block;
+  width: 62px;
+  height: 62px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eef5f6;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+
+.icon-badge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.is-pending .icon-badge,
+.is-pending .card-copy,
+.is-pending .last-opened {
+  opacity: 0.72;
+}
+
+.card-copy {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  gap: 6px;
+}
+
+.card-title {
+  overflow-wrap: anywhere;
+  color: #374352;
+  font-size: 1rem;
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.is-pending .card-title {
+  color: #655f5b;
+}
+
+.card-purpose {
+  overflow-wrap: anywhere;
+  color: #69727c;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.card-meta {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  margin-top: auto;
+}
+
+.status {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(82, 150, 170, 0.16);
+  color: #3d8499;
+  font-size: 0.7rem;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.is-pending .status {
+  background: rgba(153, 138, 118, 0.18);
+  color: #83756a;
+}
+
+.last-opened {
+  min-width: 0;
+  color: #747177;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.last-opened-compact {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 16px 10px 26px;
+  }
+
+  .hero {
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+
+  .hero-copy {
+    grid-template-columns: 42px minmax(0, 1fr);
+    column-gap: 9px;
+  }
+
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .eyebrow {
+    margin-bottom: 3px;
+    font-size: 0.58rem;
+  }
+
+  h1 {
+    font-size: 1.62rem;
+  }
+
+  .lead {
+    max-width: 15rem;
+    margin-top: 5px;
+    font-size: 0.78rem;
+    line-height: 1.38;
+  }
+
+  .summary {
+    min-width: 64px;
+    padding: 8px 8px;
+  }
+
+  .summary span {
+    font-size: 1.35rem;
+  }
+
+  .summary small {
+    font-size: 0.6rem;
+  }
+
+  .app-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .app-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    min-height: 128px;
+    padding: 8px 6px;
+    gap: 7px;
+    text-align: center;
+  }
+
+  .icon-badge {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto;
+  }
+
+  .card-copy {
+    align-content: start;
+    gap: 0;
+  }
+
+  .card-title {
+    font-size: 0.72rem;
+    line-height: 1.26;
+  }
+
+  .card-purpose {
+    display: none;
+  }
+
+  .card-meta {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+  }
+
+  .status {
+    padding: 4px 7px;
+    font-size: 0.62rem;
+  }
+
+  .last-opened {
+    font-size: 0.6rem;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .last-opened-full {
+    display: none;
+  }
+
+  .last-opened-compact {
+    display: inline;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-shell {
+    padding-inline: 8px;
+  }
+
+  .hero {
+    gap: 8px;
+  }
+
+  .hero-copy {
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .lead {
+    max-width: 13rem;
+  }
+
+  .summary {
+    min-width: 58px;
+  }
+
+  .app-grid {
+    gap: 6px;
+  }
+
+  .app-card {
+    min-height: 122px;
+    padding: 7px 5px;
+  }
+
+  .icon-badge {
+    width: 46px;
+    height: 46px;
+  }
+
+  .card-title {
+    font-size: 0.68rem;
+  }
+}
