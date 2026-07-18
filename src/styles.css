@@ -103,10 +103,46 @@ h1 {
   font-weight: 750;
 }
 
+.section-list {
+  display: grid;
+  gap: 24px;
+}
+
+.app-section {
+  display: grid;
+  gap: 10px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 2px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #44505d;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #73777d;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
 .app-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 11px;
+}
+
+.section-later .app-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .app-card {
@@ -145,6 +181,10 @@ h1 {
   background: rgba(239, 235, 229, 0.72);
   color: #77736f;
   cursor: not-allowed;
+}
+
+.section-later .app-card {
+  min-height: 138px;
 }
 
 .icon-badge {
@@ -207,6 +247,12 @@ h1 {
   margin-top: auto;
 }
 
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
 .status {
   flex: 0 0 auto;
   padding: 5px 9px;
@@ -216,6 +262,11 @@ h1 {
   font-size: 0.7rem;
   font-weight: 850;
   line-height: 1;
+}
+
+.usage-status {
+  background: rgba(124, 111, 136, 0.14);
+  color: #6f627a;
 }
 
 .is-pending .status {
@@ -291,6 +342,29 @@ h1 {
     gap: 7px;
   }
 
+  .section-list {
+    gap: 20px;
+  }
+
+  .section-heading {
+    align-items: center;
+  }
+
+  .section-heading h2 {
+    font-size: 0.9rem;
+  }
+
+  .section-heading p {
+    max-width: 11rem;
+    font-size: 0.65rem;
+    line-height: 1.35;
+    text-align: right;
+  }
+
+  .section-later .app-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .app-card {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto 1fr;
@@ -324,6 +398,10 @@ h1 {
     display: grid;
     justify-items: center;
     gap: 6px;
+  }
+
+  .status-row {
+    justify-content: center;
   }
 
   .status {
@@ -380,6 +458,10 @@ h1 {
   .app-card {
     min-height: 122px;
     padding: 7px 5px;
+  }
+
+  .section-later .app-card {
+    min-height: 118px;
   }
 
   .icon-badge {

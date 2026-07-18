@@ -1,17 +1,31 @@
 {
   "name": "キロク箱",
   "short_name": "キロク箱",
-  "description": "日々の記録アプリを、ひと目で見渡して開く入口。",
-  "start_url": "/kirokubox/",
-  "scope": "/kirokubox/",
+  "description": "自分用Webアプリを、使い方ごとに並べて開く入口",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
-  "background_color": "#f7f3ec",
-  "theme_color": "#d9f0f7",
+  "orientation": "portrait",
+  "background_color": "#f6efe8",
+  "theme_color": "#d9edf4",
   "icons": [
     {
-      "src": "/kirokubox/icons/kirokubox-icon.png",
-      "sizes": "1254x1254",
-      "type": "image/jpeg"
+      "src": "icons/kirokubox-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/kirokubox-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/kirokubox-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
